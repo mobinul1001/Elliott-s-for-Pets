@@ -1,6 +1,14 @@
 import html as _h
 PREVIEW_URL='https://elliott-s-for-pets.netlify.app'   # used for the sitemap until DOMAIN is set
 DOMAIN='https://elliottsforpetsca.com'   # e.g. 'https://www.example.com' : set this at launch
+CLARITY_ID='zzjq9thhul'   # Microsoft Clarity project; leave empty to turn it off
+CLARITY='''<script type="text/javascript">
+(function(c,l,a,r,i,t,y){
+c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "%s");
+</script>'''
 META={
 'index':('Elliott’s for Pets | Pet Store in Riverside, CA','Elliott’s for Pets is a Riverside pet store for fish, birds, reptiles, small pets, live feeders and dog and cat food. Call (951) 222-2137 or visit Brockton Ave.'),
 'dogs-cats':('Dog and Cat Food in Riverside | Elliott’s for Pets','Shop dog and cat food, treats and supplies at Elliott’s for Pets in Riverside, including Fromm and NutriSource. Visit us on Brockton Ave.'),
@@ -32,6 +40,7 @@ def meta_head(k,title,desc):
         u=DOMAIN+('/' if k=='index' else f'/{k}.html')
         out+=f'<link rel="canonical" href="{u}"><meta property="og:url" content="{u}"><meta property="og:image" content="{DOMAIN}/assets/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Elliott’s for Pets, a pet store in Riverside">'
     else: out+='<meta name="robots" content="noindex">'
+    if CLARITY_ID: out+=CLARITY%CLARITY_ID
     return out
 def finish_launch(keys):
     for n in ['logo-light','logo-dark','icon']: shutil.copy(f'brand/{n}.png',f'site/assets/{n}.png')

@@ -1,20 +1,20 @@
 DATE='December 25, 2026'
-def doc(h1,lead,parts,dated=True):
-    return f'<article class="pad"><div class="wrap narrow"><h1>{h1}</h1><p class="lead">{lead}</p>'+(f'<p class="small">Effective date: {DATE}. Last updated: {DATE}.</p>' if dated else '')+''.join(f'<h2 class="h-sm">{h}</h2>{p}' for h,p in parts)+'</div></article>'
+def doc(h1,lead,parts,dated=True,updated=None):
+    return f'<article class="pad"><div class="wrap narrow"><h1>{h1}</h1><p class="lead">{lead}</p>'+(f'<p class="small">Effective date: {DATE}. Last updated: {updated or DATE}.</p>' if dated else '')+''.join(f'<h2 class="h-sm">{h}</h2>{p}' for h,p in parts)+'</div></article>'
 def p(*t): return ''.join(f'<p class="lp">{x}</p>' for x in t)
 def ul(*t): return '<ul class="lu">'+''.join(f'<li>{x}</li>' for x in t)+'</ul>'
 REACH=p(f'Call us at <a href="{TEL}">(951) 222-2137</a>, or visit or write to us:')+NAPV
 page('privacy-policy.html','Privacy Policy | Elliott’s for Pets','How the Elliott’s for Pets website handles information and cookies.',doc('Privacy Policy for Elliott’s for Pets','This policy explains what happens to information when you use this website.',[
  ('Information you give us',p('This website has no accounts, contact forms, online checkout or newsletter sign-up, so it does not ask you to type in personal information. If you call or visit the shop, what you share is used to answer your question or help with your purchase.')),
  ('Information collected automatically',p('Our website host may record standard technical details, such as your IP address, browser type, pages requested and the time of the visit, to keep the site running and secure.')),
- ('Cookies and analytics',p('This website does not currently run analytics or advertising tools and does not set its own cookies. If that changes, we will update this policy before the change takes effect.')),
+ ('Cookies and analytics',p('We use Microsoft Clarity to see how visitors use this website, so we can improve it. Clarity records information such as clicks, scrolling, mouse movement, pages viewed, device and browser type and approximate location, and can replay a visit as a recording or show it in a heatmap. It uses cookies and similar technologies. Microsoft receives this information and may also use it for its own purposes, including advertising. By using this website, you agree that we and Microsoft can collect and use this data.')+p('Read the <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">Microsoft Privacy Statement</a> for more.')),
  ('Services from other companies',p('Some parts of the site are provided by others, who may receive your IP address and may set cookies under their own policies:')+ul('Google Fonts, which supplies the lettering on each page','Google Maps, which shows the map on our Visit and Contact pages','Google Maps directions and Instagram, when you follow a link to them')+p('You can read <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google’s Privacy Policy</a>.')),
- ('Sharing and selling',p('This website does not sell personal information or share it for advertising. Information may be disclosed when the law requires it.')),
- ('Do Not Track',p('This website does not track visitors across other websites, so it works the same way whether or not your browser sends a Do Not Track signal. The other companies listed above follow their own practices.')),
+ ('Sharing and selling',p('We do not sell personal information. Information collected by Microsoft Clarity is shared with Microsoft as described above. Information may also be disclosed when the law requires it.')),
+ ('Do Not Track',p('This website works the same way whether or not your browser sends a Do Not Track signal. Microsoft and the other companies listed here follow their own practices.')),
  ('Children',p('This website is not directed to children under 13 and does not knowingly collect their personal information.')),
  ('Your choices',p('You can block or delete cookies in your browser settings. To ask what information we hold about you, or to have it corrected or deleted, contact us.')),
  ('Changes to this policy',p('We will post any change on this page and update the date at the top.')),
- ('Contact us',REACH)]))
+ ('Contact us',REACH)],updated='December 27, 2026'))
 page('terms.html','Terms and Conditions | Elliott’s for Pets','Terms for using the Elliott’s for Pets website.',doc('Terms and Conditions for Elliott’s for Pets','These terms apply when you use this website. If you do not agree with them, please do not use the site.',[
  ('About this website',p('This website gives general information about our shop. It does not sell products online, take orders or reserve animals.')),
  ('Products, animals and stock',p('Listings and care tables are for information. They are not an offer to sell and do not show what is in stock. Availability and prices can change. Please call before you visit.')),
