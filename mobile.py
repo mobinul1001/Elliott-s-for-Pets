@@ -3,6 +3,7 @@ MCSS='''
 .nbm{display:none}
 @media(max-width:860px){
 .frame.wide{aspect-ratio:600/440}
+iframe[title="Map to the shop"]{display:block;width:100%;height:320px;min-height:0;border-radius:20px}
 /* top: address and phone as two equal tiles */
 .napbar{border:0}.napbar .nb{display:none}
 .napbar .nbm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:8px 10px;max-width:520px;margin:auto}

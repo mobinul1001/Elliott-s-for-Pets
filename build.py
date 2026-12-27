@@ -76,7 +76,7 @@ care=sec('guides','Care guides',[
 # visit
 hrs='<table class="hours">'+''.join(f'<tr data-d="{d}"><th>{n}</th><td>{h}</td></tr>' for d,n,h in [(1,'Monday','9 am to 9 pm'),(2,'Tuesday','9 am to 9 pm'),(3,'Wednesday','9 am to 9 pm'),(4,'Thursday','9 am to 9 pm'),(5,'Friday','9 am to 9 pm'),(6,'Saturday','9 am to 7 pm'),(0,'Sunday','10 am to 7 pm')])+'</table><p class="small">Holiday hours may differ.</p>'
 addr=f'<p class="addr">6744 Brockton Ave, Riverside, CA 92506<br>Brockton Arcade</p>{btns}'
-mapf='<iframe title="Map to the shop" loading="lazy" src="https://maps.google.com/maps?q=Elliotts+For+Pets,+6744+Brockton+Ave,+Riverside,+CA&z=15&output=embed"></iframe>'
+mapf='<iframe title="Map to the shop" src="https://maps.google.com/maps?q=Elliotts+For+Pets,+6744+Brockton+Ave,+Riverside,+CA&z=15&output=embed"></iframe>'
 faq=''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in [('Can I check if something is in stock?','Yes. Call (951) 222-2137 and we will look for you.'),('Where is the shop?','At 6744 Brockton Ave in the Brockton Arcade, Riverside.'),('Do you sell live food for reptiles?','Yes, including crickets, dubia roaches, worms and feeder rodents. Call to check today’s stock.')])
 visit=sec('visit','Visit',[
  ('Hours beside map',f'<div class="wrap pad"><h2>Visit the shop</h2><div class="two"><div>{status}{hrs}{addr}</div>{mapf}</div><div class="faq">{faq}</div></div>'),
