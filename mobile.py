@@ -1,16 +1,22 @@
 # Phone layout. Appended last, so it wins over the earlier rules.
 MCSS='''
+.nbm{display:none}
 @media(max-width:860px){
+/* top: address and phone as two equal tiles */
+.napbar{border:0}.napbar .nb{display:none}
+.napbar .nbm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:8px 10px;max-width:520px;margin:auto}
+.napbar .nbm a{display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:6px 8px;border-radius:14px;line-height:1.25}
+.napbar .nbm-ad{background:#ffffff14;border:1px solid #ffffff2e}
+.napbar .nbm .nbm-ph{background:var(--gold);color:#1a0a03}.napbar .nbm-ph svg{fill:#1a0a03}
+.nbm b{display:block;font-size:13.5px;white-space:nowrap}.nbm small{display:block;font-size:12px;color:inherit;opacity:.85;white-space:nowrap}
 .hd2 .menu{min-width:46px;min-height:46px;justify-content:center}
 .ft li a,.ft-end a,.legal a{display:inline-block;padding:11px 0}.ft li{margin:0}
-.napbar .nb-ph{min-height:42px}.ft-num,address.nap>a{display:inline-block;padding:6px 0}
-h3>a{display:inline-block;padding:11px 0}.nb{flex-wrap:nowrap}.nb-r{width:auto;flex:none}.nb-ad{min-width:0;min-height:42px}.split .frame.tall{min-height:0;height:420px}.split .frame.tall svg{width:100%;height:100%}.calc input{min-height:48px}
+.ft-num,address.nap>a{display:inline-block;padding:6px 0}
+h3>a{display:inline-block;padding:11px 0}.split .frame.tall{min-height:0;height:420px}.split .frame.tall svg{width:100%;height:100%}.calc input{min-height:48px}
 }
+@media(max-width:380px){.napbar .nbm svg{display:none}}
 @media(max-width:560px){
-/* top: one slim address and phone row, then logo and menu. Calling lives in the bottom bar. */
-.nb{gap:10px;padding:0;width:calc(100% - 28px)}
-.nb-ad{font-size:13px;line-height:1.3}.nb-ad b,.nb-ad .nb-x{display:none}
-.napbar .nb-ph{font-size:14px;gap:6px}
+/* calling also lives in the bottom bar */
 .hd2 .hcall{display:none}.hd2 .menu{margin-left:auto}.hd2 .menu span{display:inline}.hd2 .menu{padding:10px 16px}.hd2 .logoimg{height:44px}.hx{padding:8px 0;width:calc(100% - 28px)}
 .hd2 #nav{max-height:calc(100svh - 170px);padding-bottom:16px}
 .drop ul{grid-template-columns:1fr 1fr;gap:8px}.drop li a{flex-direction:column;text-align:center;gap:6px;padding:10px 6px;background:#f4f8f5}.drop li small{display:none}.mi{width:100%;height:60px}
