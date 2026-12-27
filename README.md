@@ -27,7 +27,7 @@ Needs Python 3.12 or newer. The `site/` folder is generated, so edit the Python,
 
 ## Before launch
 
-- [ ] Set the domain in `meta.py` (`DOMAIN`). This turns on canonical links and the share image, points `sitemap.xml` and `robots.txt` at the domain, and removes `noindex`.
+- [x] Domain set in `meta.py` (`https://elliottsforpetsca.com`). Point the domain to Netlify, then submit `sitemap.xml` in Google Search Console.
 - [ ] Owner to confirm stock lists, bird and animal types, history, brands and hours.
 - [ ] Owner or lawyer to review the legal pages. Update the privacy policy if analytics, forms or cookies are added.
 - [ ] Add photos from the shop.

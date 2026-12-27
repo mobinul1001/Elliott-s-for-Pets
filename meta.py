@@ -1,6 +1,6 @@
 import html as _h
 PREVIEW_URL='https://elliott-s-for-pets.netlify.app'   # used for the sitemap until DOMAIN is set
-DOMAIN=''   # e.g. 'https://www.example.com' : set this at launch
+DOMAIN='https://elliottsforpetsca.com'   # e.g. 'https://www.example.com' : set this at launch
 META={
 'index':('Elliott’s for Pets | Pet Store in Riverside, CA','Elliott’s for Pets is a Riverside pet store for fish, birds, reptiles, small pets, live feeders and dog and cat food. Call (951) 222-2137 or visit Brockton Ave.'),
 'dogs-cats':('Dog and Cat Food in Riverside | Elliott’s for Pets','Shop dog and cat food, treats and supplies at Elliott’s for Pets in Riverside, including Fromm and NutriSource. Visit us on Brockton Ave.'),
