@@ -1,6 +1,6 @@
 PIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7.5 7.5 0 0 0-7.500 7.500c0 5.500 7.500 12.500 7.500 12.500s7.500-7 7.500-12.500A7.500 7.500 0 0 0 12 2zm0 10.300a2.800 2.800 0 1 1 0-5.600 2.800 2.800 0 0 1 0 5.600z"/></svg>'
 PH='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.600 10.800a15 15 0 0 0 6.600 6.600l2.200-2.200a1 1 0 0 1 1-.25 11 11 0 0 0 3.500.56 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1 11 11 0 0 0 .57 3.500 1 1 0 0 1-.25 1z"/></svg>'
-NAPBAR=(f'<div class="napbar"><div class="nb"><a class="nb-ad" href="{DIR}" target="_blank" rel="noopener">{PIN}<span><b>{B}</b>, 6744 Brockton Ave, Riverside, CA 92506</span></a>'
+NAPBAR=(f'<div class="napbar"><div class="nb"><a class="nb-ad" href="{DIR}" target="_blank" rel="noopener">{PIN}<span><b>{B}</b><span class="nb-x">, </span>6744 Brockton Ave, Riverside<span class="nb-x">, CA 92506</span></span></a>'
         f'<div class="nb-r"><p class="status"><i></i><span class="openline"></span></p><a class="nb-ph" href="{TEL}">{PH}(951) 222-2137</a></div></div></div>')
 _a=foot.index('<div class="ft-cta">'); _b=foot.index('<div class="ft-end">')
 foot=foot[:_a]+(f'<div class="ft-nap"><h2><img src="assets/logo-light.png" alt="{B}" width="808" height="287"></h2><p class="ft-tag">Full line pet supplies in Riverside County, California</p><div class="ft-nap3">'

@@ -157,6 +157,6 @@ const fd=document.querySelector('.finder');if(fd){const run=()=>{const {s,t,h}=f
 js=js[:js.index("if(document.querySelector('.tank')){")]+AQUA+js[js.index("const calc="):]
 open('site/assets/app.js','w').write(js)
 open('site/assets/style.css','a').write(FCSS+NCSS)
-open('site/assets/style.css','a').write(HCSS); open('site/assets/app.js','a').write(HJS)
+exec(open('mobile.py').read()); open('site/assets/style.css','a').write(HCSS+MCSS); open('site/assets/app.js','a').write(HJS)
 finish_launch(list(META))
 shutil.make_archive('elliotts-for-pets-website','zip','site')
