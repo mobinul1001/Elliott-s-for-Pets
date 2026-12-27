@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://elliott-s-for-pets.netlify.app/sitemap.xml

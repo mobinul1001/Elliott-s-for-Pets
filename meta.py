@@ -1,4 +1,5 @@
 import html as _h
+PREVIEW_URL='https://elliott-s-for-pets.netlify.app'   # used for the sitemap until DOMAIN is set
 DOMAIN=''   # e.g. 'https://www.example.com' : set this at launch
 META={
 'index':('Elliott’s for Pets | Pet Store in Riverside, CA','Elliott’s for Pets is a Riverside pet store for fish, birds, reptiles, small pets, live feeders and dog and cat food. Call (951) 222-2137 or visit Brockton Ave.'),
@@ -35,6 +36,7 @@ def meta_head(k,title,desc):
 def finish_launch(keys):
     for n in ['logo-light','logo-dark','icon']: shutil.copy(f'brand/{n}.png',f'site/assets/{n}.png')
     shutil.copy('share.png','site/assets/share.png')
-    if DOMAIN:
-        open('site/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{DOMAIN}/{"" if k=="index" else k+".html"}</loc></url>' for k in keys)+'</urlset>')
-        open('site/robots.txt','w').write(f'User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n')
+    base=DOMAIN or PREVIEW_URL
+    urls=''.join(f'  <url><loc>{base}/{"" if k=="index" else k+".html"}</loc></url>\n' for k in sorted(keys,key=lambda k:k!='index'))
+    open('site/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls+'</urlset>\n')
+    open('site/robots.txt','w').write(f'User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n')
