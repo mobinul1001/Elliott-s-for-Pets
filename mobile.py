@@ -1,9 +1,14 @@
 # Phone layout. Appended last, so it wins over the earlier rules.
 MCSS='''
+.mapcard{display:none}
 .nbm{display:none}
 @media(max-width:860px){
 .frame.wide{aspect-ratio:600/440}
-iframe[title="Map to the shop"]{display:block;width:100%;height:320px;min-height:0;border-radius:20px}
+.shopmap iframe{display:none}
+.mapcard{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:24px 18px 20px;border-radius:22px;color:#fff;text-decoration:none;background:radial-gradient(circle at 50% 0,#1fa39a80,transparent 60%),#0b4f56}
+.mapcard i{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#fff;margin-bottom:10px}.mapcard svg{width:30px;height:30px;fill:#ff6b35}
+.mapcard b{font:800 1.3rem/1.3 "Bricolage Grotesque",Inter,sans-serif}.mapcard span{font-size:15px;opacity:.9}
+.mapcard em{align-self:stretch;margin-top:16px;padding:13px;border-radius:99px;background:var(--gold);color:#1a0a03;font-style:normal;font-weight:700}
 /* top: address and phone as two equal tiles */
 .napbar{border:0}.napbar .nb{display:none}
 .napbar .nbm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:8px 10px;max-width:520px;margin:auto}
@@ -32,3 +37,15 @@ h3>a{display:inline-block;padding:11px 0}.split .frame.tall{min-height:0;height:
 .ft-brand .logoimg{display:none}
 }
 '''
+
+# Wrap every built map and add the card that phones see instead of the live map.
+def phone_map():
+    card=(f'<a class="mapcard" href="{DIR}" target="_blank" rel="noopener"><i>{PIN}</i><b>6744 Brockton Ave</b>'
+          '<span>Riverside, CA 92506</span><span>Inside Brockton Arcade</span><em>Open in Google Maps</em></a>')
+    done=0
+    for f in glob.glob('site/*.html'):
+        h=open(f,encoding='utf-8').read()
+        new,n=re.subn(r'<iframe title="Map to the shop"[^>]*></iframe>',
+                      lambda m:'<div class="shopmap">'+m[0].replace(' src=',' loading="lazy" src=')+card+'</div>',h)
+        if n: open(f,'w',encoding='utf-8').write(new); done+=n
+    assert done>=3,done

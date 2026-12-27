@@ -176,10 +176,15 @@ header.hd2{position:sticky;top:0;z-index:30;background:#fff;color:var(--ink);box
 .drop-b{display:none}.drop ul{position:static;display:grid;grid-template-columns:1fr 1fr;box-shadow:none;padding:0 0 10px;border-bottom:1px solid #062a301f;border-radius:0}.drop ul::before{display:none}.hd2 .top-a{text-align:left}}
 @media(max-width:560px){.drop ul{grid-template-columns:1fr}.hd2 .logoimg{height:40px}.hcall{font-size:14px;padding:10px 12px}.hd2 .menu span{display:none}.hd2 .menu{padding:12px}}
 
+.mapcard{display:none}
 .nbm{display:none}
 @media(max-width:860px){
 .frame.wide{aspect-ratio:600/440}
-iframe[title="Map to the shop"]{display:block;width:100%;height:320px;min-height:0;border-radius:20px}
+.shopmap iframe{display:none}
+.mapcard{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:24px 18px 20px;border-radius:22px;color:#fff;text-decoration:none;background:radial-gradient(circle at 50% 0,#1fa39a80,transparent 60%),#0b4f56}
+.mapcard i{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#fff;margin-bottom:10px}.mapcard svg{width:30px;height:30px;fill:#ff6b35}
+.mapcard b{font:800 1.3rem/1.3 "Bricolage Grotesque",Inter,sans-serif}.mapcard span{font-size:15px;opacity:.9}
+.mapcard em{align-self:stretch;margin-top:16px;padding:13px;border-radius:99px;background:var(--gold);color:#1a0a03;font-style:normal;font-weight:700}
 /* top: address and phone as two equal tiles */
 .napbar{border:0}.napbar .nb{display:none}
 .napbar .nbm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:8px 10px;max-width:520px;margin:auto}
