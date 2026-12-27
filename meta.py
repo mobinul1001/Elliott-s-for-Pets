@@ -1,3 +1,4 @@
+import re
 import html as _h
 PREVIEW_URL='https://elliott-s-for-pets.netlify.app'   # used for the sitemap until DOMAIN is set
 DOMAIN='https://elliottsforpetsca.com'   # e.g. 'https://www.example.com' : set this at launch
@@ -49,3 +50,23 @@ def finish_launch(keys):
     urls=''.join(f'  <url><loc>{base}/{"" if k=="index" else k+".html"}</loc></url>\n' for k in sorted(keys,key=lambda k:k!='index'))
     open('site/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls+'</urlset>\n')
     open('site/robots.txt','w').write(f'User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n')
+    write_llms(keys,base)
+def write_llms(keys,base):
+    def info(k):
+        s=open(f'site/{k}.html',encoding='utf-8').read()
+        t=_h.unescape(re.search(r'<title>(.*?)</title>',s,re.S).group(1))
+        d=_h.unescape(re.search(r'<meta name="description" content="(.*?)"',s,re.S).group(1))
+        return f'- [{t}]({base}/{"" if k=="index" else k+".html"}): {d}\n'
+    groups=[('Shop departments',['dogs-cats','fish-aquariums','birds','reptiles','small-pets','live-feeders']),
+            ('Care guides',['care-guides']+sorted(k for k in keys if k.startswith('guide-'))),
+            ('Visit and contact',['visit','contact','about']),
+            ('Optional',['privacy-policy','terms','disclaimer','accessibility'])]
+    out=("# Elliott's for Pets\n\n> Independent pet store in Riverside, California.\n\n"
+         "- Address: 6744 Brockton Ave, Riverside, CA 92506\n- Phone: (951) 222-2137\n- Fax: (951) 222-2068\n"
+         "- Hours: Monday to Friday 9 AM to 9 PM, Saturday 9 AM to 7 PM, Sunday 10 AM to 7 PM\n\n"
+         "Stock and prices change, so call the shop to check. Care guides are general information, not veterinary advice.\n\n"
+         "## Main page\n\n"+info('index'))
+    for name,ks in groups: out+=f'\n## {name}\n\n'+''.join(info(k) for k in ks)
+    missing=set(keys)-{'index'}-{k for _,ks in groups for k in ks}
+    assert not missing,missing
+    open('site/llms.txt','w',encoding='utf-8').write(out)
